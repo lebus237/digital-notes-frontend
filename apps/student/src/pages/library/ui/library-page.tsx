@@ -1,82 +1,46 @@
-import {
-  Button,
-  Group,
-  Paper,
-  Skeleton,
-  Text,
-  Title,
-} from '@mantine/core'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Link, useNavigate } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
-import { normalizeCollectionResponse } from '@digitalnotes/core'
-import {
-  getStudentProfile,
-  listFavorites,
-  listHistory,
-  removeFavorite,
-} from '@/shared/api/endpoints'
-import { useSession } from '@/shared/auth/use-session'
-import type { PublicNote, StudentProfile } from '@/shared/api/types'
-import styles from './library-page.module.scss'
+import { Button, Group, Paper, Skeleton, Text, Title } from "@mantine/core";
+import { useQuery } from "@tanstack/react-query";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { getStudentProfile } from "@/shared/api/endpoints";
+import { useSession } from "@/shared/auth/use-session";
+import type { PublicNote, StudentProfile } from "@/shared/api/types";
+import styles from "./library-page.module.scss";
 
 const PUBLIC_URL =
-  (import.meta as { env?: Record<string, string> }).env?.VITE_PUBLIC_URL ?? 'http://localhost:3000'
+  (import.meta as { env?: Record<string, string> }).env?.VITE_PUBLIC_URL ??
+  "http://localhost:3000";
 
-type LibraryTab = 'saved' | 'history'
+type LibraryTab = "saved" | "history";
 
 export function LibraryPage() {
-  const navigate = useNavigate()
-  const session = useSession()
-  const queryClient = useQueryClient()
-  const [tab, setTab] = useState<LibraryTab>('saved')
+  const navigate = useNavigate();
+  const session = useSession();
+  const [tab, setTab] = useState<LibraryTab>("saved");
 
   useEffect(() => {
     if (session.ready && !session.authenticated) {
-      void navigate({ to: '/login', search: { redirect: '/' } as never })
+      void navigate({ to: "/login", search: { redirect: "/" } as never });
     }
-  }, [navigate, session.authenticated, session.ready])
+  }, [navigate, session.authenticated, session.ready]);
 
+  // /student/favorites* and /student/history* backend routes do not exist yet,
+  // so favorites and history queries stay disabled until those routes ship.
   const profileQuery = useQuery({
-    queryKey: ['student-profile'],
+    queryKey: ["student-profile"],
     queryFn: () => getStudentProfile(),
     select: (payload) => payload?.data as StudentProfile,
     enabled: session.authenticated,
-  })
+  });
 
-  const favoritesQuery = useQuery({
-    queryKey: ['student-favorites'],
-    queryFn: () =>
-      listFavorites().then((payload) =>
-        normalizeCollectionResponse<PublicNote>(payload).data
-      ),
-    enabled: session.authenticated,
-  })
-
-  const historyQuery = useQuery({
-    queryKey: ['student-history'],
-    queryFn: () =>
-      listHistory().then((payload) =>
-        normalizeCollectionResponse<PublicNote>(payload).data
-      ),
-    enabled: session.authenticated,
-  })
-
-  const removeMutation = useMutation({
-    mutationFn: (noteId: string) => removeFavorite(noteId),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ['student-favorites'] })
-    },
-  })
-
-  const profile = profileQuery.data
-  const favorites = favoritesQuery.data ?? []
-  const history = historyQuery.data ?? []
-  const documents = tab === 'saved' ? favorites : history
-  const loading = tab === 'saved' ? favoritesQuery.isPending : historyQuery.isPending
+  const profile = profileQuery.data;
+  const favorites: PublicNote[] = [];
+  const history: PublicNote[] = [];
+  const documents = tab === "saved" ? favorites : history;
+  const loading = false;
 
   if (!session.ready) {
-    return <Skeleton height={260} radius="lg" />
+    return <Skeleton height={260} radius="lg" />;
   }
 
   if (!session.authenticated) {
@@ -90,7 +54,7 @@ export function LibraryPage() {
           </Button>
         }
       />
-    )
+    );
   }
 
   return (
@@ -99,7 +63,7 @@ export function LibraryPage() {
         <div>
           <Text className={styles.kicker}>{session.user?.email}</Text>
           <Title order={1} className={styles.title}>
-            {session.user?.fullName || 'My library'}
+            {session.user?.fullName || "My library"}
           </Title>
         </div>
       </div>
@@ -110,7 +74,7 @@ export function LibraryPage() {
           <Text fw={700} size="sm" mt={4}>
             {[profile.departmentName, profile.levelName, profile.semesterName]
               .filter(Boolean)
-              .join(' · ') || 'Not set yet'}
+              .join(" · ") || "Not set yet"}
           </Text>
           <Button
             component={Link}
@@ -128,16 +92,16 @@ export function LibraryPage() {
       <div className={styles.tabs}>
         <button
           type="button"
-          className={tab === 'saved' ? styles.tabActive : styles.tab}
-          onClick={() => setTab('saved')}
+          className={tab === "saved" ? styles.tabActive : styles.tab}
+          onClick={() => setTab("saved")}
         >
           Saved
           <span>{favorites.length}</span>
         </button>
         <button
           type="button"
-          className={tab === 'history' ? styles.tabActive : styles.tab}
-          onClick={() => setTab('history')}
+          className={tab === "history" ? styles.tabActive : styles.tab}
+          onClick={() => setTab("history")}
         >
           Reading history
           <span>{history.length}</span>
@@ -152,11 +116,13 @@ export function LibraryPage() {
         </div>
       ) : documents.length === 0 ? (
         <EmptyCard
-          title={tab === 'saved' ? 'Nothing saved yet' : 'No reading history yet'}
+          title={
+            tab === "saved" ? "Nothing saved yet" : "No reading history yet"
+          }
           text={
-            tab === 'saved'
-              ? 'Save a document while reading and it will appear here.'
-              : 'Open a note in Explore and it will appear here.'
+            tab === "saved"
+              ? "Save a document while reading and it will appear here."
+              : "Open a note in Explore and it will appear here."
           }
           action={
             <a href={PUBLIC_URL} className={styles.exploreLink}>
@@ -167,35 +133,27 @@ export function LibraryPage() {
       ) : (
         <div className={styles.cards}>
           {documents.map((note) => (
-            <NoteCard
-              key={note.id}
-              note={note}
-              variant={tab}
-              onRemove={
-                tab === 'saved' ? () => removeMutation.mutate(note.id) : undefined
-              }
-              removing={removeMutation.isPending}
-            />
+            <NoteCard key={note.id} note={note} variant={tab} />
           ))}
         </div>
       )}
     </>
-  )
+  );
 }
 
 function NoteCard({
   note,
   variant,
-  onRemove,
-  removing,
 }: Readonly<{
-  note: PublicNote
-  variant: LibraryTab
-  onRemove?: () => void
-  removing?: boolean
+  note: PublicNote;
+  variant: LibraryTab;
 }>) {
   return (
-    <Link to="/notes/$noteId" params={{ noteId: note.id }} className={styles.card}>
+    <Link
+      to="/notes/$noteId"
+      params={{ noteId: note.id }}
+      className={styles.card}
+    >
       <div className={styles.cover}>
         {note.coverUrl ? (
           <img src={note.coverUrl} alt="" loading="lazy" />
@@ -206,7 +164,9 @@ function NoteCard({
       <div className={styles.cardBody}>
         <div className={styles.cardKicker}>
           <span>{note.courseCode}</span>
-          <span className={styles.price}>{note.price ? undefined : 'Free'}</span>
+          <span className={styles.price}>
+            {note.price ? undefined : "Free"}
+          </span>
         </div>
         <Text className={styles.cardTitle} lineClamp={2}>
           {note.title}
@@ -214,30 +174,16 @@ function NoteCard({
         <div className={styles.cardMeta}>
           <span>{note.pageCount} pages</span>
           <span>
-            {variant === 'saved' ? 'Saved' : 'Read'}
-            {' · '}
-            {new Date(note.updatedAt).toLocaleDateString('fr-FR', {
-              dateStyle: 'medium',
+            {variant === "saved" ? "Saved" : "Read"}
+            {" · "}
+            {new Date(note.updatedAt).toLocaleDateString("fr-FR", {
+              dateStyle: "medium",
             })}
           </span>
         </div>
-        {onRemove && (
-          <button
-            type="button"
-            className={styles.removeButton}
-            onClick={(event) => {
-              event.preventDefault()
-              event.stopPropagation()
-              onRemove()
-            }}
-            disabled={removing}
-          >
-            Remove
-          </button>
-        )}
       </div>
     </Link>
-  )
+  );
 }
 
 function EmptyCard({
@@ -245,9 +191,9 @@ function EmptyCard({
   text,
   action,
 }: Readonly<{
-  title: string
-  text: string
-  action?: React.ReactNode
+  title: string;
+  text: string;
+  action?: React.ReactNode;
 }>) {
   return (
     <Paper className={styles.empty} radius="lg">
@@ -259,5 +205,5 @@ function EmptyCard({
       </Text>
       <Group mt="lg">{action}</Group>
     </Paper>
-  )
+  );
 }

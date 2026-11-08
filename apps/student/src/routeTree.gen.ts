@@ -8,16 +8,16 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root'
-import { Route as AppRouteImport } from './routes/_app'
-import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as LogoutRouteImport } from './routes/logout'
-import { Route as RegisterRouteImport } from './routes/register'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as AppIndexRouteImport } from './routes/_app/index'
-import { Route as AppProfileRouteImport } from './routes/_app/profile'
-import { Route as AppNotesNoteIdRouteImport } from './routes/_app/notes.$noteId'
+import { Route as rootRouteImport } from './app/routes/__root'
+import { Route as AppRouteImport } from './app/routes/_app'
+import { Route as ForgotPasswordRouteImport } from './app/routes/forgot-password'
+import { Route as LoginRouteImport } from './app/routes/login'
+import { Route as LogoutRouteImport } from './app/routes/logout'
+import { Route as RegisterRouteImport } from './app/routes/register'
+import { Route as ResetPasswordRouteImport } from './app/routes/reset-password'
+import { Route as AppIndexRouteImport } from './app/routes/_app/index'
+import { Route as AppProfileRouteImport } from './app/routes/_app/profile'
+import { Route as AppNotesNoteIdRouteImport } from './app/routes/_app/notes.$noteId'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',

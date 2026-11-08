@@ -39,106 +39,25 @@ export function LibraryPage() {
   const documents = tab === "saved" ? favorites : history;
   const loading = false;
 
-  if (!session.ready) {
-    return <Skeleton height={260} radius="lg" />;
-  }
+  // if (!session.ready) {
+  //   return <Skeleton height={260} radius="lg" />;
+  // }
 
-  if (!session.authenticated) {
-    return (
-      <EmptyCard
-        title="Sign in first"
-        text="Your saved documents and reading history are waiting in your library."
-        action={
-          <Button component={Link} to="/login" color="brand">
-            Sign in
-          </Button>
-        }
-      />
-    );
-  }
+  // if (!session.authenticated) {
+  //   return (
+  //     <EmptyCard
+  //       title="Sign in first"
+  //       text="Your saved documents and reading history are waiting in your library."
+  //       action={
+  //         <Button component={Link} to="/login" color="brand">
+  //           Sign in
+  //         </Button>
+  //       }
+  //     />
+  //   );
+  // }
 
-  return (
-    <>
-      <div className={styles.header}>
-        <div>
-          <Text className={styles.kicker}>{session.user?.email}</Text>
-          <Title order={1} className={styles.title}>
-            {session.user?.fullName || "My library"}
-          </Title>
-        </div>
-      </div>
-
-      {profile && (
-        <Paper className={styles.programmeCard} radius="lg">
-          <Text className={styles.label}>Your programme</Text>
-          <Text fw={700} size="sm" mt={4}>
-            {[profile.departmentName, profile.levelName, profile.semesterName]
-              .filter(Boolean)
-              .join(" · ") || "Not set yet"}
-          </Text>
-          <Button
-            component={Link}
-            to="/profile"
-            variant="subtle"
-            color="brand"
-            size="compact-sm"
-            className={styles.programmeLink}
-          >
-            Edit programme
-          </Button>
-        </Paper>
-      )}
-
-      <div className={styles.tabs}>
-        <button
-          type="button"
-          className={tab === "saved" ? styles.tabActive : styles.tab}
-          onClick={() => setTab("saved")}
-        >
-          Saved
-          <span>{favorites.length}</span>
-        </button>
-        <button
-          type="button"
-          className={tab === "history" ? styles.tabActive : styles.tab}
-          onClick={() => setTab("history")}
-        >
-          Reading history
-          <span>{history.length}</span>
-        </button>
-      </div>
-
-      {loading ? (
-        <div className={styles.cardsSkeleton}>
-          <Skeleton height={112} radius="lg" />
-          <Skeleton height={112} radius="lg" />
-          <Skeleton height={112} radius="lg" />
-        </div>
-      ) : documents.length === 0 ? (
-        <EmptyCard
-          title={
-            tab === "saved" ? "Nothing saved yet" : "No reading history yet"
-          }
-          text={
-            tab === "saved"
-              ? "Save a document while reading and it will appear here."
-              : "Open a note in Explore and it will appear here."
-          }
-          action={
-            <a href={PUBLIC_URL} className={styles.exploreLink}>
-              Explore the catalogue
-            </a>
-          }
-        />
-      ) : (
-        <div className={styles.cards}>
-          {documents.map((note) => (
-            <NoteCard key={note.id} note={note} variant={tab} />
-          ))}
-        </div>
-      )}
-    </>
-  );
+  return <>OKAY</>;
 }
 
 function NoteCard({

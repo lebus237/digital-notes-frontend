@@ -13,5 +13,5 @@ export default defineConfig({
     },
   },
   resolve: { tsconfigPaths: true },
-  plugins: [tanstackStart(), react()],
+  plugins: [tanstackStart({ router: { routesDirectory: 'app/routes' } }), react()],
 })

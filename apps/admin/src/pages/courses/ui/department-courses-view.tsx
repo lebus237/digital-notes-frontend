@@ -12,9 +12,7 @@ import type { CourseListItem } from "@/entities/course";
 import { actionKeys } from "@/shared/api/action-keys";
 import { archiveCourse, listCourses } from "@/shared/api/endpoints/courses";
 import { revalidateQuery } from "@/shared/api/revalidate-query";
-import { useDepartmentLookup } from "../model/use-department-lookup";
 import { CourseForm } from "./forms/course-form";
-import { FetchableDevEnvironment } from "vite";
 import { getDepartment } from "@/shared/api/endpoints";
 
 const departmentCoursesRoute = getRouteApi("/_app/courses/$departmentId/");

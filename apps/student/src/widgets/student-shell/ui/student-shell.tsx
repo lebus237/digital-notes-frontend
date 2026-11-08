@@ -1,34 +1,34 @@
-import {
-  Avatar,
-  Box,
-  Container,
-} from '@mantine/core'
+import { Avatar, Box, Container } from "@mantine/core";
 import {
   IconBook2,
   IconCompass,
   IconLogout,
   IconUserCircle,
-} from '@tabler/icons-react'
-import { Link, useLocation, useNavigate } from '@tanstack/react-router'
-import { logoutStudent } from '@/shared/api/endpoints/auth'
-import { useSession } from '@/shared/auth/use-session'
-import styles from './student-shell.module.scss'
+} from "@tabler/icons-react";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
+import { logoutStudent } from "@/shared/api/endpoints/auth";
+import { useSession } from "@/shared/auth/use-session";
+import styles from "./student-shell.module.scss";
 
 const PUBLIC_URL =
-  (import.meta as { env?: Record<string, string> }).env?.VITE_PUBLIC_URL ?? 'http://localhost:3000'
+  (import.meta as { env?: Record<string, string> }).env?.VITE_PUBLIC_URL ??
+  "http://localhost:3000";
 
-export function StudentShell({ children }: Readonly<{ children: React.ReactNode }>) {
-  const location = useLocation()
-  const navigate = useNavigate()
-  const session = useSession()
-  const active = location.pathname.includes('/profile') ? 'profile' : 'library'
-  const displayName = session.user?.fullName || session.user?.email || 'Student'
-  const initial = displayName.trim().charAt(0).toUpperCase() || 'S'
+export function StudentShell({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const session = useSession();
+  const active = location.pathname.includes("/profile") ? "profile" : "library";
+  const displayName =
+    session.user?.fullName || session.user?.email || "Student";
+  const initial = displayName.trim().charAt(0).toUpperCase() || "S";
 
   const signOut = async () => {
-    await logoutStudent()
-    void navigate({ to: '/login' })
-  }
+    await logoutStudent();
+    void navigate({ to: "/login" });
+  };
 
   return (
     <div className={styles.app}>
@@ -51,7 +51,10 @@ export function StudentShell({ children }: Readonly<{ children: React.ReactNode 
 
       <nav className={styles.bottomBar}>
         <Container size="sm" className={styles.bottomInner}>
-          <Link to="/" className={active === 'library' ? styles.navActive : styles.navItem}>
+          <Link
+            to="/"
+            className={active === "library" ? styles.navActive : styles.navItem}
+          >
             <IconBook2 size={21} strokeWidth={1.7} />
             <span>Library</span>
           </Link>
@@ -61,7 +64,7 @@ export function StudentShell({ children }: Readonly<{ children: React.ReactNode 
           </a>
           <Link
             to="/profile"
-            className={active === 'profile' ? styles.navActive : styles.navItem}
+            className={active === "profile" ? styles.navActive : styles.navItem}
           >
             <IconUserCircle size={21} strokeWidth={1.7} />
             <span>Profile</span>
@@ -73,5 +76,5 @@ export function StudentShell({ children }: Readonly<{ children: React.ReactNode 
         </Container>
       </nav>
     </div>
-  )
+  );
 }

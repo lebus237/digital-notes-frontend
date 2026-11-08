@@ -8,15 +8,15 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as BrowseRouteImport } from './routes/browse'
-import { Route as LogoutRouteImport } from './routes/logout'
-import { Route as CoursesCourseIdRouteImport } from './routes/courses.$courseId'
-import { Route as DepartmentsDepartmentIdRouteImport } from './routes/departments.$departmentId'
-import { Route as FacultiesFacultyIdRouteImport } from './routes/faculties.$facultyId'
-import { Route as NotesNoteIdRouteImport } from './routes/notes.$noteId'
-import { Route as UniversitiesUniversityIdRouteImport } from './routes/universities.$universityId'
+import { Route as rootRouteImport } from './app/routes/__root'
+import { Route as IndexRouteImport } from './app/routes/index'
+import { Route as BrowseRouteImport } from './app/routes/browse'
+import { Route as LogoutRouteImport } from './app/routes/logout'
+import { Route as CoursesCourseIdRouteImport } from './app/routes/courses.$courseId'
+import { Route as DepartmentsDepartmentIdRouteImport } from './app/routes/departments.$departmentId'
+import { Route as FacultiesFacultyIdRouteImport } from './app/routes/faculties.$facultyId'
+import { Route as NotesNoteIdRouteImport } from './app/routes/notes.$noteId'
+import { Route as UniversitiesUniversityIdRouteImport } from './app/routes/universities.$universityId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
